@@ -59,49 +59,60 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: widget.onDone,
-                child: Text(_isLast ? '' : 'Skip'),
-              ),
-            ),
-            Expanded(
-              child: PageView.builder(
-                controller: _controller,
-                itemCount: _pages.length,
-                onPageChanged: (i) => setState(() => _index = i),
-                itemBuilder: (context, i) => _OnboardingPage(page: _pages[i]),
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Column(
               children: [
-                for (var i = 0; i < _pages.length; i++)
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    width: i == _index ? 22 : 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: i == _index
-                          ? AppTheme.seed
-                          : Theme.of(context).colorScheme.outlineVariant,
-                      borderRadius: BorderRadius.circular(4),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Visibility(
+                    visible: !_isLast,
+                    maintainSize: true,
+                    maintainAnimation: true,
+                    maintainState: true,
+                    child: TextButton(
+                      onPressed: widget.onDone,
+                      child: const Text('Skip'),
                     ),
                   ),
+                ),
+                Expanded(
+                  child: PageView.builder(
+                    controller: _controller,
+                    itemCount: _pages.length,
+                    onPageChanged: (i) => setState(() => _index = i),
+                    itemBuilder: (context, i) => _OnboardingPage(page: _pages[i]),
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var i = 0; i < _pages.length; i++)
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        width: i == _index ? 22 : 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: i == _index
+                              ? AppTheme.seed
+                              : Theme.of(context).colorScheme.outlineVariant,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: FilledButton(
+                    onPressed: _next,
+                    child: Text(_isLast ? 'Get started' : 'Next'),
+                  ),
+                ),
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: FilledButton(
-                onPressed: _next,
-                child: Text(_isLast ? 'Get started' : 'Next'),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -115,44 +126,42 @@ class _OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0.85, end: 1),
-            duration: const Duration(milliseconds: 400),
-            curve: Curves.easeOutBack,
-            builder: (context, scale, child) =>
-                Transform.scale(scale: scale, child: child),
-            child: Container(
-              width: 120,
-              height: 120,
+    final colors = Theme.of(context).colorScheme;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(24, 18, 24, 22),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: AppTheme.heroGradient),
-                borderRadius: BorderRadius.circular(32),
+                color: const Color(0xFF193F34),
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(page.icon, size: 56, color: Colors.white),
+              child: Row(
+                children: [
+                  const Expanded(
+                    child: Text('Duitku', style: TextStyle(
+                      color: Color(0xFFFFF8E7), fontFamily: 'serif',
+                      fontSize: 44, fontStyle: FontStyle.italic,
+                    )),
+                  ),
+                  Icon(page.icon, color: const Color(0xFFCFDEB0), size: 32),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 40),
-          Text(
-            page.title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            page.body,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 15,
-              height: 1.4,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
+            const SizedBox(height: 28),
+            Text(page.title, style: const TextStyle(
+              fontSize: 34, height: 1.1, fontFamily: 'serif',
+            )),
+            const SizedBox(height: 12),
+            Text(page.body, style: TextStyle(
+              fontSize: 16, height: 1.5, color: colors.onSurfaceVariant,
+            )),
+          ],
+        ),
       ),
     );
   }
