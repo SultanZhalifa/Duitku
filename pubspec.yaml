@@ -60,7 +60,7 @@ dependencies:
   flutter_local_notifications: ^18.0.1
 
   # Timezone data required to schedule zoned notifications.
-  timezone: ^0.9.4
+  timezone: ^0.10.1
 
   # Biometric / device-credential app lock (Android/iOS).
   local_auth: ^2.3.0
