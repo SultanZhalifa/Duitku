@@ -64,7 +64,7 @@ class BudgetProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ---- Backup hooks ------------------------------------------------------
+  // Backup hooks
 
   Map<String, double> toJson() => Map.of(_budgets);
 

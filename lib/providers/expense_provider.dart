@@ -61,7 +61,7 @@ class ExpenseProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ---- Reads -------------------------------------------------------------
+  // Reads
 
   /// All transactions, newest first.
   List<Transaction> get all {
@@ -202,7 +202,7 @@ class ExpenseProvider extends ChangeNotifier {
     return result;
   }
 
-  // ---- Writes ------------------------------------------------------------
+  // Writes
 
   Future<void> addTransaction({
     required String title,
@@ -377,7 +377,7 @@ class ExpenseProvider extends ChangeNotifier {
     return buffer.toString();
   }
 
-  // ---- Backup hooks ------------------------------------------------------
+  // Backup hooks
 
   List<Map<String, dynamic>> toJsonList() =>
       _transactions.map((t) => t.toJson()).toList();
@@ -391,7 +391,7 @@ class ExpenseProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ---- Internals ---------------------------------------------------------
+  // Internals
 
   bool _isInSelectedMonth(DateTime date) =>
       date.year == _selectedMonth.year && date.month == _selectedMonth.month;
