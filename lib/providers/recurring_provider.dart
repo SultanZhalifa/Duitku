@@ -126,7 +126,7 @@ class RecurringProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ---- Backup hooks ------------------------------------------------------
+  // Backup hooks
 
   List<Map<String, dynamic>> toJsonList() =>
       _rules.map((r) => r.toJson()).toList();

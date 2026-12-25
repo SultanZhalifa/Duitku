@@ -1,4 +1,4 @@
-# Duitku — Expense Tracker
+# Duitku: Expense Tracker
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-Open-2BB673?style=for-the-badge)](https://sultanzhalifa.github.io/Duitku/)
 [![Deploy web demo](https://github.com/SultanZhalifa/Duitku/actions/workflows/deploy-web.yml/badge.svg)](https://github.com/SultanZhalifa/Duitku/actions/workflows/deploy-web.yml)
@@ -12,17 +12,11 @@
 A clean, **offline-first** personal finance app built with **Flutter** and
 **Material 3**. Track income, expenses, and transfers across multiple wallets
 and currencies; set budgets; automate recurring transactions; understand your
-spending with charts and insights; and keep everything private and backed up —
+spending with charts and insights; and keep everything private and backed up,
 all on-device, with no account or internet required.
 
-> Built as a portfolio project to demonstrate end-to-end Flutter app
-> development: multi-provider state management, a non-trivial domain model
-> (wallets, currencies, transfers, recurring rules), local persistence, data
-> visualisation, native platform integration (notifications and biometrics),
-> two-way backup, and automated tests.
-
 Every figure in the app is computed from real, user-entered data. There is no
-seeded, demo, or placeholder content — the app opens to a clean empty state and
+seeded, demo, or placeholder content. The app opens to a clean empty state and
 fills in as you use it. Native-only features detect platform support at runtime
 and are hidden where unavailable, rather than faking behaviour.
 
@@ -44,7 +38,7 @@ and are hidden where unavailable, rather than faking behaviour.
 - Define rules (salary, subscriptions, bills) with a daily / weekly / monthly
   cadence.
 - On launch the app **catches up** any occurrences that came due while away,
-  generating real, editable transactions — never duplicating one.
+  generating real, editable transactions, never duplicating one.
 - Pause or delete rules at any time.
 
 ### Insights, statistics and budgets
@@ -162,3 +156,7 @@ rejection, and widget tests for onboarding and the home shell.
 ---
 
 *Built with Flutter. Designed to be small, readable, and genuinely useful.*
+
+## License
+
+[MIT](LICENSE)

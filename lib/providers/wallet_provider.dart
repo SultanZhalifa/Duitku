@@ -122,7 +122,7 @@ class WalletProvider extends ChangeNotifier {
   /// the user-entered rate. Pure arithmetic — no external/fake market data.
   double toBase(double amount, Wallet wallet) => amount * wallet.rateToBase;
 
-  // ---- Backup hooks ------------------------------------------------------
+  // Backup hooks
 
   List<Map<String, dynamic>> toJsonList() =>
       _wallets.map((w) => w.toJson()).toList();
